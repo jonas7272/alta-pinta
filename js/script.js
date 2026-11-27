@@ -570,16 +570,22 @@ document
     }
 
     const nombre = document.getElementById("nombreCliente").value.trim();
-    const entrega = document.getElementById("tipoEntrega").value;
-    const observaciones = document
-      .getElementById("observacionesPedido")
-      .value.trim();
+const entrega = document.getElementById("tipoEntrega").value;
+const metodoPago = document.getElementById("metodoPago").value;
+const observaciones = document
+  .getElementById("observacionesPedido")
+  .value.trim();
 
     if (!nombre) {
       alert("Por favor, escribí tu nombre antes de continuar.");
       document.getElementById("nombreCliente").focus();
       return;
     }
+     if (!metodoPago) {
+  alert("Por favor, seleccioná un método de pago.");
+  document.getElementById("metodoPago").focus();
+  return;
+     }
 
     const telefonoWhatsApp = "5492664973162";
 
@@ -616,6 +622,7 @@ document
     }
 
     mensaje += "\nModalidad: " + entrega + "\n";
+     mensaje += "Método de pago: " + metodoPago + "\n";
 
     if (observaciones) {
       mensaje += "Aclaraciones: " + observaciones + "\n";
